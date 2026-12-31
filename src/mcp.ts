@@ -92,7 +92,7 @@ function registerSessionTools(server: McpServer, sessions: SessionStore, cfg: Wa
     'create_session',
     'Create a scoped session: allowed hosts, a total budget, a per-call cap, and an expiry. Returns a token that binds an agent to that scope.',
     {
-      hosts: z.array(z.string().min(1)).min(1).describe('hostnames this session may pay, e.g. inference-xlayer.aeron.sh'),
+      hosts: z.array(z.string().min(1)).min(1).describe('hostnames this session may pay, e.g. inference.aeron.network'),
       budgetUsd: z.number().positive().describe('total USD this session may spend'),
       ttl: z.string().describe('lifetime, e.g. 90, 30m, 2h, 1d'),
       maxPerCallUsd: z.number().positive().optional(),

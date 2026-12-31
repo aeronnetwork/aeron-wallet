@@ -13,7 +13,7 @@ function tempCfg(overrides: Record<string, string> = {}) {
 }
 
 const grant = {
-  hosts: ['inference-xlayer.aeron.sh'],
+  hosts: ['inference.aeron.network'],
   budgetUsd: 0.25,
   maxPerCallUsd: 0.01,
   ttlSeconds: 3600,
@@ -94,7 +94,7 @@ describe('checkSession', () => {
 
   it('passes a call inside the scope', () => {
     const outcome = checkSession(session, {
-      url: 'https://inference-xlayer.aeron.sh/v1/chat/completions',
+      url: 'https://inference.aeron.network/v1/chat/completions',
       amountUsd: 0.004,
       now: now(),
     })
@@ -113,7 +113,7 @@ describe('checkSession', () => {
 
   it('refuses an amount above the session per-call cap', () => {
     const outcome = checkSession(session, {
-      url: 'https://inference-xlayer.aeron.sh/v1/chat',
+      url: 'https://inference.aeron.network/v1/chat',
       amountUsd: 0.02,
       now: now(),
     })
@@ -124,7 +124,7 @@ describe('checkSession', () => {
   it('refuses once the session budget is used up', () => {
     const spent = { ...session, spentUsd: 0.249 }
     const outcome = checkSession(spent, {
-      url: 'https://inference-xlayer.aeron.sh/v1/chat',
+      url: 'https://inference.aeron.network/v1/chat',
       amountUsd: 0.004,
       now: now(),
     })
@@ -134,7 +134,7 @@ describe('checkSession', () => {
 
   it('refuses after expiry', () => {
     const outcome = checkSession(session, {
-      url: 'https://inference-xlayer.aeron.sh/v1/chat',
+      url: 'https://inference.aeron.network/v1/chat',
       amountUsd: 0.004,
       now: Date.parse(session.expiresAt) + 1,
     })
@@ -145,7 +145,7 @@ describe('checkSession', () => {
   it('refuses a revoked session', () => {
     const revoked = { ...session, revokedAt: new Date(now()).toISOString() }
     const outcome = checkSession(revoked, {
-      url: 'https://inference-xlayer.aeron.sh/v1/chat',
+      url: 'https://inference.aeron.network/v1/chat',
       amountUsd: 0.004,
       now: now(),
     })

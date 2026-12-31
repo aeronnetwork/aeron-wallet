@@ -95,7 +95,7 @@ describe('paying under a session', () => {
 
   it('never contacts a host outside the scope', async () => {
     const url = await mockServer()
-    const { cfg, account, history, binding } = setup(['inference-xlayer.aeron.sh'])
+    const { cfg, account, history, binding } = setup(['inference.aeron.network'])
 
     const result = await payX402(url, post, { cfg, account, history, domain, binding })
 

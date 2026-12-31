@@ -20,10 +20,10 @@ function harness(overrides: Record<string, string> = {}) {
 describe('session create', () => {
   it('stores the grant and prints the token with the line that binds it', () => {
     const h = harness()
-    h.run(['create', '--host', 'inference-xlayer.aeron.sh', '--budget', '0.25', '--ttl', '2h', '--max-per-call', '0.01'])
+    h.run(['create', '--host', 'inference.aeron.network', '--budget', '0.25', '--ttl', '2h', '--max-per-call', '0.01'])
 
     const [stored] = h.sessions.list()
-    expect(stored?.hosts).toEqual(['inference-xlayer.aeron.sh'])
+    expect(stored?.hosts).toEqual(['inference.aeron.network'])
     expect(stored?.budgetUsd).toBe(0.25)
     expect(stored?.maxPerCallUsd).toBe(0.01)
 
