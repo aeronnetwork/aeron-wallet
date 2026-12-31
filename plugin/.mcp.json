@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "aeron-wallet": {
+      "command": "npx",
+      "args": ["-y", "aeron-wallet@0.4.0", "mcp"],
+      "env": { "CHAIN_ID": "196", "RPC_URL": "https://rpc.xlayer.tech", "USDG_ADDRESS": "0x4ae46a509f6b1d9056937ba4500cb143933d2dc8" }
+    }
+  }
+}

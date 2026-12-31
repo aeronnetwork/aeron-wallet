@@ -1,0 +1,11 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "aeron-wallet",
+  "version": "0.4.0",
+  "description": "A non-custodial wallet your agent can pay with. Holds USDG on X Layer and answers x402 challenges on its own, inside budget caps and scoped sessions.",
+  "author": { "name": "Aeron", "url": "https://aeron.sh" },
+  "homepage": "https://github.com/aeronnetwork/aeron-wallet",
+  "repository": "https://github.com/aeronnetwork/aeron-wallet",
+  "license": "MIT",
+  "keywords": ["x402", "payments", "wallet", "usdg", "stablecoin", "agent", "mcp"]
+}
