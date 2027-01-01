@@ -1,3 +1,4 @@
+import { PACKAGE_NAME } from './version.js'
 import type { WalletConfig } from './config.js'
 import { parseTtlSeconds, type SessionStore } from './sessions.js'
 
@@ -58,7 +59,7 @@ function create(args: readonly string[], sessions: SessionStore, cfg: WalletConf
   out(token)
   out('')
   out('Give it to an agent by binding a server to it:')
-  out(`  AERON_WALLET_SESSION=${token} aeron-wallet mcp`)
+  out(`  AERON_WALLET_SESSION=${token} npx -y ${PACKAGE_NAME} mcp`)
   if (budgetUsd > cfg.DAILY_CAP_USD) {
     out('')
     out(`note: the wallet's own daily cap of $${cfg.DAILY_CAP_USD} still applies and is lower than this budget.`)

@@ -29,7 +29,7 @@ describe('session create', () => {
 
     const token = h.lines.find((l) => /^[0-9a-f]{64}$/.test(l))
     expect(token).toBeDefined()
-    expect(h.text()).toContain(`AERON_WALLET_SESSION=${token} aeron-wallet mcp`)
+    expect(h.text()).toContain(`AERON_WALLET_SESSION=${token} npx -y @aeronnetwork/wallet mcp`)
     expect(h.sessions.findByToken(token!)?.id).toBe(stored?.id)
   })
 

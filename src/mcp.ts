@@ -5,6 +5,7 @@ import type { PrivateKeyAccount } from 'viem/accounts'
 import type { PublicClient } from 'viem'
 import type { WalletConfig } from './config.js'
 import type { History } from './history.js'
+import { PACKAGE_NAME, PACKAGE_VERSION } from './version.js'
 import { readBalances } from './balances.js'
 import { payX402, type Eip712Domain } from './payer.js'
 import { parseTtlSeconds, type SessionBinding, type SessionStore } from './sessions.js'
@@ -23,7 +24,7 @@ export type McpDeps = {
 export async function startMcpServer(deps: McpDeps): Promise<void> {
   const { cfg, account, history, publicClient, sessions } = deps
   const binding = deps.binding ?? null
-  const server = new McpServer({ name: 'aeron-wallet', version: '0.1.0' })
+  const server = new McpServer({ name: 'aeron-wallet', version: PACKAGE_VERSION })
 
   server.tool(
     'get_address',
@@ -115,7 +116,7 @@ function registerSessionTools(server: McpServer, sessions: SessionStore, cfg: Wa
               budgetUsd: session.budgetUsd,
               maxPerCallUsd: session.maxPerCallUsd,
               expiresAt: session.expiresAt,
-              bind: `AERON_WALLET_SESSION=${token} aeron-wallet mcp`,
+              bind: `AERON_WALLET_SESSION=${token} npx -y ${PACKAGE_NAME} mcp`,
             }),
           },
         ],

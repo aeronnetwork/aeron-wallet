@@ -8,22 +8,18 @@ Ships two ways: a CLI, and an MCP server for Claude and other MCP clients.
 
 ## Quickstart
 
-The `aeron-wallet` package on npm (0.4.0) defaults to **Robinhood Chain**, not
-X Layer. This repository defaults to X Layer and has not been published. To use
-the npm package on X Layer, set these three wherever it runs:
-
 ```bash
-export CHAIN_ID=196
-export RPC_URL=https://rpc.xlayer.tech
-export USDG_ADDRESS=0x4ae46a509f6b1d9056937ba4500cb143933d2dc8
-npx -y aeron-wallet address
+npx -y @aeronnetwork/wallet address
 ```
+
+It uses X Layer from the first command, with nothing to configure. The separate
+`aeron-wallet` package on npm is the Robinhood Chain edition.
 
 That prints your wallet address and creates a key on first run. Send USDG to
 that address, then pay for a call to any x402 endpoint on X Layer:
 
 ```bash
-npx -y aeron-wallet pay https://api.example.com/v1/chat/completions \
+npx -y @aeronnetwork/wallet pay https://api.example.com/v1/chat/completions \
   '{"model":"deepseek/deepseek-chat","messages":[{"role":"user","content":"hi"}]}'
 ```
 
@@ -55,7 +51,7 @@ need OKB: the facilitator relays the transaction and pays gas.
 
 **Cursor**
 
-[![Add to Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](cursor://anysphere.cursor-deeplink/mcp/install?name=aeron-wallet&config=eyJjb21tYW5kIjogIm5weCIsICJhcmdzIjogWyIteSIsICJhZXJvbi13YWxsZXQiLCAibWNwIl0sICJlbnYiOiB7IkNIQUlOX0lEIjogIjE5NiIsICJSUENfVVJMIjogImh0dHBzOi8vcnBjLnhsYXllci50ZWNoIiwgIlVTREdfQUREUkVTUyI6ICIweDRhZTQ2YTUwOWY2YjFkOTA1NjkzN2JhNDUwMGNiMTQzOTMzZDJkYzgifX0%3D)
+[![Add to Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](cursor://anysphere.cursor-deeplink/mcp/install?name=aeron-wallet&config=eyJjb21tYW5kIjogIm5weCIsICJhcmdzIjogWyIteSIsICJAYWVyb25uZXR3b3JrL3dhbGxldCIsICJtY3AiXX0%3D)
 
 **Gemini CLI**
 
@@ -66,7 +62,7 @@ gemini extensions install https://github.com/aeronnetwork/aeron-wallet
 **VS Code**
 
 ```bash
-code --add-mcp '{"name":"aeron-wallet","command":"npx","args":["-y","aeron-wallet","mcp"],"env":{"CHAIN_ID":"196","RPC_URL":"https://rpc.xlayer.tech","USDG_ADDRESS":"0x4ae46a509f6b1d9056937ba4500cb143933d2dc8"}}'
+code --add-mcp '{"name":"aeron-wallet","command":"npx","args":["-y","@aeronnetwork/wallet","mcp"]}'
 ```
 
 **Anything else that speaks MCP**
@@ -76,12 +72,7 @@ code --add-mcp '{"name":"aeron-wallet","command":"npx","args":["-y","aeron-walle
   "mcpServers": {
     "aeron-wallet": {
       "command": "npx",
-      "args": ["-y", "aeron-wallet", "mcp"],
-      "env": {
-        "CHAIN_ID": "196",
-        "RPC_URL": "https://rpc.xlayer.tech",
-        "USDG_ADDRESS": "0x4ae46a509f6b1d9056937ba4500cb143933d2dc8"
-      }
+      "args": ["-y", "@aeronnetwork/wallet", "mcp"]
     }
   }
 }
@@ -97,7 +88,7 @@ It names the hosts that may be paid, a total budget, a per-call cap, and an
 expiry:
 
 ```bash
-aeron-wallet session create --host api.example.com --budget 0.25 --ttl 2h
+npx -y @aeronnetwork/wallet session create --host api.example.com --budget 0.25 --ttl 2h
 ```
 
 That prints a token, once. Bind a server to it and every call through that
@@ -108,11 +99,8 @@ server inherits the scope:
   "mcpServers": {
     "aeron-wallet": {
       "command": "npx",
-      "args": ["-y", "aeron-wallet", "mcp"],
+      "args": ["-y", "@aeronnetwork/wallet", "mcp"],
       "env": {
-        "CHAIN_ID": "196",
-        "RPC_URL": "https://rpc.xlayer.tech",
-        "USDG_ADDRESS": "0x4ae46a509f6b1d9056937ba4500cb143933d2dc8",
         "AERON_WALLET_SESSION": "<token>"
       }
     }
@@ -129,7 +117,7 @@ Revoking takes effect on the next call, including for a server already
 running, because the scope is re-read every time rather than captured at
 startup.
 
-`aeron-wallet pay --session <token> <url>` applies a scope to a single call.
+`npx -y @aeronnetwork/wallet pay --session <token> <url>` applies a scope to a single call.
 
 Sessions narrow the wallet; they never widen it. The caps below still apply
 underneath, so a $5 session on a $1/day wallet spends $1 a day.

@@ -44,9 +44,9 @@ jobs:
         run: |
           VERSION=$(node -p "require('./server.json').version")
           echo "server.json names $VERSION"
-          PUBLISHED=$(npm view "aeron-wallet@${VERSION}" version 2>/dev/null || true)
+          PUBLISHED=$(npm view "@aeronnetwork/wallet@${VERSION}" version 2>/dev/null || true)
           if [ "$PUBLISHED" != "$VERSION" ]; then
-            echo "npm does not have aeron-wallet@${VERSION} yet" >&2
+            echo "npm does not have @aeronnetwork/wallet@${VERSION} yet" >&2
             exit 1
           fi
 
